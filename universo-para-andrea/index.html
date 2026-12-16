@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050713" />
+    <meta name="description" content="Un pequeño universo para contar una historia que estaba destinada a encontrarse." />
+    <title>Que tan grande es el universo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="universe" aria-label="Una historia de amor entre estrellas">
+      <canvas class="stars" aria-hidden="true"></canvas>
+      <canvas class="galaxy" aria-hidden="true"></canvas>
+      <div class="nebula nebula-one" aria-hidden="true"></div>
+      <div class="nebula nebula-two" aria-hidden="true"></div>
+
+      <div class="tiny-label"><span class="orbit-icon">✧</span> UNA HISTORIA ESCRITA EN LAS ESTRELLAS</div>
+      <div class="top-actions">
+        <button class="icon-button sound-button" type="button" aria-label="Activar sonido" title="Sonido">♪<span class="sound-state">OFF</span></button>
+        <button class="icon-button" id="restart" type="button" aria-label="Volver al inicio" title="Volver al inicio">↺</button>
+      </div>
+
+      <section class="story" aria-live="polite">
+        <div class="story-kicker" id="kicker">UNA HISTORIA PARA TI</div>
+        <h1 id="headline">Antes de nosotros…</h1>
+        <p class="story-copy" id="copy"></p>
+        <div class="scene-art" id="scene-art" aria-hidden="true">
+          <span class="star-glow star-left">✦</span>
+          <span class="star-glow star-right">✦</span>
+          <svg class="constellation" viewBox="0 0 600 150" preserveAspectRatio="none"><path d="M42 104 C190 10 390 138 558 38" /></svg>
+        </div>
+        <div class="memory" id="memory" hidden aria-label="Recuerdos escondidos en las estrellas"></div>
+        <div class="letter" id="letter" hidden>
+          <div class="letter-rule"></div>
+          <p id="letter-text">De todos los lugares del universo, mi favorito siempre será aquel en el que coincidimos.</p>
+          <span class="signature" id="signature">con todo mi amor mi niña de ojitos bonitos</span>
+        </div>
+      </section>
+
+      <footer class="story-footer">
+        <div class="progress" id="progress" aria-label="Progreso de la historia"></div>
+        <span class="chapter-count" id="chapter-count">01 <i>/</i> 06</span>
+        <button class="continue" id="continue" type="button"><span>Continuar</span><span class="arrow">→</span></button>
+      </footer>
+      <div class="micro-copy">HECHO CON AMOR, FRESITA</div>
+    </main>
+  </body>
+</html>
+
