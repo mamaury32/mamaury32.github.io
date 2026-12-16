@@ -42,8 +42,9 @@ h1 em { color: var(--gold); font-weight: 400; }
 .scene-art { position: relative; display: block; width: min(100%, 520px); height: 112px; margin-top: 24px; transition: opacity .6s, transform .6s; }
 .constellation { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .constellation path { fill: none; stroke: #dbc7ff; stroke-width: 1; stroke-dasharray: 3 7; opacity: .37; }
-.star-glow { position: absolute; top: 47%; z-index: 1; color: #fff8dc; font-size: 25px; text-shadow: 0 0 12px #fff, 0 0 30px #b8a2ff, 0 0 65px #7a6cff; animation: pulse 3.2s ease-in-out infinite; }
-.star-left { left: 7%; } .star-right { right: 7%; animation-delay: -1.6s; }
+.star-glow { position: absolute; z-index: 1; display: block; line-height: 1; color: #fff8dc; font-size: 25px; text-shadow: 0 0 12px #fff, 0 0 30px #b8a2ff, 0 0 65px #7a6cff; animation: pulse 3.2s ease-in-out infinite; }
+.star-left { left: 7%; top: calc(69.333% - .5em); }
+.star-right { right: 7%; top: calc(25.333% - .5em); animation-delay: -1.6s; }
 .memory { margin-top: 23px; }
 .memory-orbit { position: relative; width: min(280px, 65vw); height: 78px; margin: 0 auto; }
 .memory-orbit::before { position: absolute; inset: 19px 15px 10px; border: 1px solid #d6caff25; border-radius: 50%; content: ""; transform: rotate(-10deg); }
