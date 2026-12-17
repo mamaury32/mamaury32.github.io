@@ -25,6 +25,9 @@ let azimuth = -.45;
 let elevation = .92;
 let distance = 3.25;
 let pointerDown = false;
+const activePointers = new Map();
+let pinchStartSpan = 0;
+let pinchStartDistance = distance;
 let lastX = 0;
 let lastY = 0;
 let lastTime = performance.now();
@@ -368,7 +371,7 @@ function resize() {
 function draw(now) {
   const dt = Math.min(.05, (now - lastTime) / 1000);
   lastTime = now;
-  if (!pointerDown) azimuth += dt * .12;
+  if (activePointers.size === 0) azimuth += dt * .12;
 
   const { view, projection } = cameraMatrices();
   gl.clearColor(0, 0, 0, 0);
@@ -402,13 +405,31 @@ function draw(now) {
 }
 
 stage.addEventListener("pointerdown", (event) => {
-  pointerDown = true;
-  lastX = event.clientX;
-  lastY = event.clientY;
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (activePointers.size === 1) {
+    pointerDown = true;
+    lastX = event.clientX;
+    lastY = event.clientY;
+  } else {
+    pointerDown = false;
+    const [first, second] = [...activePointers.values()];
+    pinchStartSpan = Math.hypot(second.x - first.x, second.y - first.y);
+    pinchStartDistance = distance;
+  }
   stage.classList.add("is-dragging");
   stage.setPointerCapture(event.pointerId);
 });
 stage.addEventListener("pointermove", (event) => {
+  if (!activePointers.has(event.pointerId)) return;
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (activePointers.size >= 2) {
+    const [first, second] = [...activePointers.values()];
+    const span = Math.hypot(second.x - first.x, second.y - first.y);
+    if (pinchStartSpan > 0) {
+      distance = Math.max(1.05, Math.min(7.5, pinchStartDistance * pinchStartSpan / Math.max(span, 1)));
+    }
+    return;
+  }
   if (!pointerDown) return;
   const dx = event.clientX - lastX;
   const dy = event.clientY - lastY;
@@ -417,8 +438,23 @@ stage.addEventListener("pointermove", (event) => {
   lastX = event.clientX;
   lastY = event.clientY;
 });
-stage.addEventListener("pointerup", () => { pointerDown = false; stage.classList.remove("is-dragging"); });
-stage.addEventListener("pointercancel", () => { pointerDown = false; stage.classList.remove("is-dragging"); });
+function endPointer(event) {
+  activePointers.delete(event.pointerId);
+  if (activePointers.size === 1) {
+    const remaining = activePointers.values().next().value;
+    pointerDown = true;
+    lastX = remaining.x;
+    lastY = remaining.y;
+    pinchStartSpan = 0;
+  } else if (activePointers.size === 0) {
+    pointerDown = false;
+    pinchStartSpan = 0;
+    stage.classList.remove("is-dragging");
+  }
+}
+stage.addEventListener("pointerup", endPointer);
+stage.addEventListener("pointercancel", endPointer);
+stage.addEventListener("lostpointercapture", endPointer);
 stage.addEventListener("wheel", (event) => {
   event.preventDefault();
   distance = Math.max(1.05, Math.min(7.5, distance * (event.deltaY < 0 ? .84 : 1.12)));
