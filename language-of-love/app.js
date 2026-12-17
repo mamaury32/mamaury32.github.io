@@ -28,6 +28,8 @@ let pointerDown = false;
 const activePointers = new Map();
 let pinchStartSpan = 0;
 let pinchStartDistance = distance;
+let touchStartSpan = 0;
+let touchStartDistance = distance;
 let lastX = 0;
 let lastY = 0;
 let lastTime = performance.now();
@@ -422,7 +424,7 @@ stage.addEventListener("pointerdown", (event) => {
 stage.addEventListener("pointermove", (event) => {
   if (!activePointers.has(event.pointerId)) return;
   activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-  if (activePointers.size >= 2) {
+  if (activePointers.size >= 2 && event.pointerType !== "touch") {
     const [first, second] = [...activePointers.values()];
     const span = Math.hypot(second.x - first.x, second.y - first.y);
     if (pinchStartSpan > 0) {
@@ -455,6 +457,29 @@ function endPointer(event) {
 stage.addEventListener("pointerup", endPointer);
 stage.addEventListener("pointercancel", endPointer);
 stage.addEventListener("lostpointercapture", endPointer);
+function touchSpan(touches) {
+  const dx = touches[1].clientX - touches[0].clientX;
+  const dy = touches[1].clientY - touches[0].clientY;
+  return Math.hypot(dx, dy);
+}
+stage.addEventListener("touchstart", (event) => {
+  if (event.touches.length === 2) {
+    touchStartSpan = touchSpan(event.touches);
+    touchStartDistance = distance;
+  } else if (event.touches.length < 2) {
+    touchStartSpan = 0;
+  }
+}, { passive: true });
+stage.addEventListener("touchmove", (event) => {
+  if (event.touches.length !== 2 || touchStartSpan === 0) return;
+  event.preventDefault();
+  const span = touchSpan(event.touches);
+  distance = Math.max(1.05, Math.min(7.5, touchStartDistance * touchStartSpan / Math.max(span, 1)));
+}, { passive: false });
+stage.addEventListener("touchend", (event) => {
+  if (event.touches.length < 2) touchStartSpan = 0;
+});
+stage.addEventListener("touchcancel", () => { touchStartSpan = 0; });
 stage.addEventListener("wheel", (event) => {
   event.preventDefault();
   distance = Math.max(1.05, Math.min(7.5, distance * (event.deltaY < 0 ? .84 : 1.12)));
