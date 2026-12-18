@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090817" />
+    <meta name="description" content="Te amo, dicho en 189 idiomas y reunido en un globo 3D." />
+    <title>Te amo en 189 idiomas — Un mundo de amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=phone-zoom-1" />
+  </head>
+  <body>
+    <main class="universe">
+      <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+      <header class="topline"><span class="mark">✳</span><span>UN MUNDO DE AMOR</span><span class="topline-rule"></span><span class="topline-note">UNA MISMA FRASE, 189 FORMAS DE DECIRLA</span></header>
+      <section class="intro" aria-label="Te amo en 189 idiomas">
+        
+        <h1>Te amo <em>en todos los idiomas.</em></h1>
+        
+      </section>
+      <section class="planet" id="planet" aria-label="Globo interactivo con frases de amor">
+        <div class="planet-halo"></div><div id="globe" role="img" aria-label="Globo 3D animado formado por frases de amor en 189 idiomas"><span class="map-loading">TRAZANDO LOS CONTINENTES…</span></div>
+        <div class="zoom-controls" aria-label="Controles de zoom"><button id="zoom-in" type="button" aria-label="Acercar">+</button><button id="zoom-out" type="button" aria-label="Alejar">−</button></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="language-card" aria-live="polite"><span class="card-label"></span><strong id="language">Español</strong><span class="card-phrase" id="phrase">Te amo</span></div>
+      </section>
+      <footer class="bottomline"><span class="hint"><span class="mouse-icon"></span></span><span class="footer-center">✦ &nbsp;  &nbsp; ✦</span><button id="toggle" type="button" aria-pressed="true"><span class="toggle-icon">Ⅱ</span> PAUSAR</button></footer>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" crossorigin="anonymous"></script>
+    <script src="app.js?v=phone-zoom-1" defer></script>
+  </body>
+</html>
